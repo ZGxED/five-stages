@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The wheel of the state: Ibn Khaldun's five stages</title>
+<meta name="description" content="Turn the gear and watch a state rise, settle and fade. An interactive panorama of Ibn Khaldun's five stages of the state.">
+<meta name="theme-color" content="#3d4170">
+
+<!-- Link previews need absolute URLs: update these 3 if the site moves -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="The wheel of the state">
+<meta property="og:description" content="Turn the gear and watch a state rise, settle and fade. Ibn Khaldun's five stages as an interactive panorama.">
+<meta property="og:url" content="https://zgxed.github.io/five-stages/">
+<meta property="og:image" content="https://zgxed.github.io/five-stages/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bronze gear over a Roman-style city at noon">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The wheel of the state">
+<meta name="twitter:description" content="Turn the gear and watch a state rise, settle and fade.">
+<meta name="twitter:image" content="https://zgxed.github.io/five-stages/assets/og.jpg">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/forum.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+@font-face{font-family:Forum;src:url(assets/fonts/forum.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Ysabeau Office";src:url(assets/fonts/ysabeau-office.woff2) format("woff2");font-weight:400 700;font-display:swap}
+
+:root{
+  --text:#f3f1ea;
+  --text-soft:rgba(243,241,234,.8);
+  --line:rgba(243,241,234,.22);
+  --patina:#86b9a8;
+  --brass:#e2b65a;
+  --ink:#10231f;
+  --display:Forum,"Palatino Linotype",Palatino,serif;
+  --body:"Ysabeau Office",Optima,Candara,sans-serif;
+  --gutter:clamp(1.25rem,4.5vw,5rem);
+}
+*{box-sizing:border-box;margin:0}
+html{font-size:clamp(17px,calc(11px + .5vw),30px);-webkit-text-size-adjust:100%}
+body{background:#3a2c40;color:var(--text);font:500 1.1rem/1.6 var(--body);overflow-x:clip}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+
+/* ---------- Banner. Sizes and transforms are set in layout() and render(). ---------- */
+.hero{position:sticky;z-index:2;height:88svh;overflow:hidden;background:inherit;user-select:none;-webkit-user-select:none}
+.hero > *{position:absolute;left:0;top:0}
+.sky,.stars,.scenes{width:100%;will-change:transform}
+.sky{transform-origin:50% 100%}
+.sky i{position:absolute;inset:0}
+.stars{overflow:visible;pointer-events:none}
+.orb{width:var(--orb);height:var(--orb);margin:calc(var(--orb)/-2) 0 0 calc(var(--orb)/-2);border-radius:50%;will-change:transform}
+.sun{background:#fff3cf;box-shadow:0 0 calc(var(--orb)*.5) #ffe9a8,0 0 calc(var(--orb)*1.8) rgba(255,214,130,.75)}
+.moon{background:radial-gradient(circle at 34% 40%,#c9d0e6 0 9%,transparent 10%),radial-gradient(circle at 62% 64%,#cdd4e9 0 13%,transparent 14%),radial-gradient(circle at 64% 28%,#d2d8eb 0 6%,transparent 7%),#e6eaf6;box-shadow:0 0 calc(var(--orb)*.9) rgba(190,204,255,.45)}
+.scenes{transform-origin:50% 100%;pointer-events:none}
+.strip{position:absolute;inset:0;will-change:transform}
+/* Each scene is 124% of a slot, so neighbours overlap by 24% and dissolve into each other.
+   The fades are staggered so the sky never shows through the overlap. */
+.scene{position:absolute;bottom:0;width:124%;height:100%;margin-left:-12%;object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .5s;
+  --m:linear-gradient(90deg,transparent 0,rgba(0,0,0,.12) 3%,rgba(0,0,0,.5) 7%,rgba(0,0,0,.88) 11%,#000 14%,#000 90.5%,rgba(0,0,0,.88) 92.5%,rgba(0,0,0,.5) 95.2%,rgba(0,0,0,.12) 98%,transparent 100%);
+  -webkit-mask-image:var(--m);mask-image:var(--m)}
+.scene.ready{opacity:1}
+.mist{position:absolute;bottom:17%;width:56%;height:36%;margin-left:-28%}
+.soil{width:100%;height:200%;background:inherit}
+.fade{width:100%;transform-origin:50% 100%;background:inherit;-webkit-mask-image:linear-gradient(transparent 80%,#000);mask-image:linear-gradient(transparent 80%,#000);pointer-events:none}
+
+.intro{padding:calc(var(--gutter)*.75) 0 0 var(--gutter);width:var(--side,60vw);pointer-events:none}
+h1{font:400 clamp(1.9rem,3.1vw,4.4rem)/1.02 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.intro p{margin-top:.8em;font-size:1.05rem;line-height:1.4;text-wrap:pretty}
+
+/* ---------- Gear ---------- */
+.gear{width:var(--d);height:var(--d);will-change:transform}
+.gear > *{position:absolute;inset:0}
+.gear svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.turn{will-change:transform}
+.ring{border-radius:50%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+.gear .hub{inset:19%;border-radius:50%;cursor:grab}
+.dragging .ring,.dragging .hub{cursor:grabbing}
+.label{font:400 29px var(--display);fill:var(--ink)}
+.numeral{font:400 66px var(--display);fill:var(--ink)}
+.labels,.numerals{transition:opacity .25s}
+.numerals,.mini .labels{opacity:0}
+.mini .numerals{opacity:1}
+
+.step{width:var(--btn);height:var(--btn);margin:calc(var(--btn)/-2) 0 0 calc(var(--btn)/-2);padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--text);cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.step svg{display:block;width:46%;height:46%;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.step:hover{background:var(--brass);color:var(--ink)}}
+
+/* ---------- Stage content: the ground beneath the city ---------- */
+main{max-width:100rem;margin:auto;padding:clamp(1.6rem,3.5vw,4rem) var(--gutter) 3rem;display:grid;gap:2.5rem clamp(2.5rem,7vw,7rem);align-content:start}
+.after{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar,190px))}
+.after main{flex:1;width:100%}
+.panels{display:grid;min-width:0}
+.panel{grid-area:1/1;opacity:0;visibility:hidden;transform:translateX(var(--from,0));transition:opacity .2s,transform .2s ease-in,visibility 0s .2s}
+.panel.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .16s,transform .5s .16s cubic-bezier(.2,.8,.3,1),visibility 0s}
+h2{font:400 clamp(2.3rem,4.6vw,4.4rem)/1.04 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.time{display:inline-flex;align-items:center;gap:.5em;margin-top:.9rem;font-size:1rem;line-height:1}
+.time i{width:1.5em;height:1.5em;border-radius:50%;border:1px solid var(--line)}
+.panel p{margin-top:1.5rem;max-width:32em;font-size:1.3rem;text-wrap:pretty}
+blockquote{margin-top:1.7rem;max-width:28em;font:400 1.4rem/1.35 var(--display)}
+blockquote cite{display:block;margin-top:.5rem;font:500 1rem/1.4 var(--body);color:var(--text-soft)}
+blockquote.empty{font:500 1rem/1.4 var(--body);color:var(--text-soft)}
+.meters{display:grid;gap:1.9rem;align-content:start}
+.meter b{display:block;font-weight:600;line-height:1.3}
+.meter span{display:block;font-size:1rem;line-height:1.4;color:var(--text-soft)}
+.track{height:.8rem;margin-top:.7rem;background:rgba(0,0,0,.34);overflow:hidden}
+.fill{height:100%;transform-origin:0 50%;will-change:transform;background:var(--patina)}
+.lux .fill{background:var(--brass)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 2rem;width:100%;max-width:100rem;margin:auto;padding:1.4rem var(--gutter) calc(1.6rem + env(safe-area-inset-bottom));font-size:.95rem;color:var(--text-soft)}
+@media (min-width:760px){main{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.meters{padding-top:.8rem}}
+/* Stacked: portrait screens, with the gear below the scene */
+.stacked .intro{width:auto;right:0;padding:1.1rem var(--gutter) 0}
+.stacked h1{font-size:clamp(2rem,6vw,3.6rem)}
+.stacked .intro p{margin-top:.35em;max-width:24em;font-size:1rem;line-height:1.3}
+
+@media (max-height:520px) and (orientation:landscape){.intro p{display:none}}
+
+@media (prefers-reduced-motion:reduce){*,.panel,.panel.on{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="hero">
+  <div class="sky" id="sky"></div>
+  <svg class="stars" id="stars" aria-hidden="true"></svg>
+  <div class="orb sun" id="sun"></div>
+  <div class="orb moon" id="moon"></div>
+  <div class="scenes" id="scenes" role="img"><div class="strip" id="strip"></div></div>
+  <div class="fade" id="fade"></div>
+  <div class="soil" id="soil"></div>
+
+  <div class="intro" id="intro">
+    <h1>The wheel of the state</h1>
+    <p>Turn the gear and watch a state rise, settle and fade. Keep turning and it begins again.</p>
+  </div>
+
+  <div class="gear" id="gear">
+    <div class="turn" id="turn"></div>
+    <svg id="fixed" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
+    <div class="ring" id="ring" tabindex="0" role="slider" aria-label="Stage of the state" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"></div>
+    <div class="hub" id="hub"></div>
+  </div>
+  <button class="step" id="prev" type="button" aria-label="Previous stage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="step" id="next" type="button" aria-label="Next stage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</header>
+
+<div class="after">
+  <main>
+    <div class="panels" id="panels"><noscript>This page needs JavaScript to turn the gear.</noscript></div>
+    <section class="meters" aria-label="How the state is doing">
+      <div class="meter"><b>Asabiyya (group solidarity)</b><span>How strongly people hold together</span>
+        <div class="track" id="asabiyya" role="meter" aria-label="Asabiyya (group solidarity)" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div></div></div>
+      <div class="meter lux"><b>Luxury</b><span>How much comfort they have come to expect</span>
+        <div class="track" id="luxury" role="meter" aria-label="Luxury" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div></div></div>
+    </section>
+  </main>
+  <footer><span>Inspired by Ibn Khaldun's Muqaddimah (1377)</span><span>Made by zgxed</span></footer>
+</div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   STAGES: everything you are likely to edit lives here.
+
+   image      Placeholder art is "assets/stage-N.svg". To use your own, change it
+              to "assets/stage-N.webp". For .webp files the page also expects
+                assets/stage-N-800.webp   (800 px wide)
+                assets/stage-N-1600.webp  (1600 px wide)
+                assets/stage-N.webp       (3000 px wide)
+              The sky must be TRANSPARENT: the page draws the sky itself.
+   alt        Describes the scene for screen readers.
+   gearLabel  The name split over two lines, to fit the gear.
+   quote      Leave as "TODO" until you have verified text.
+   source     Optional, shown under the quote (for example "Muqaddimah, 3.15").
+   sky        Top, middle and horizon colours. Keep the top dark: white text sits on it.
+   ground     Colour of the page below. Keep it dark. Match the bottom edge of the art.
+   mist       Haze colour where this scene meets the next.
+   asabiyya, luxury   Meter levels, 0 to 100. Illustrative, not measured.
+   ===================================================================== */
+const STAGES = [
+  {
+    name: "Triumph & Founding", gearLabel: ["Triumph", "& Founding"], time: "Dawn",
+    image: "assets/stage-1.svg",
+    alt: "A camp of tents with banners and fires at dawn",
+    quote: "TODO", source: "",
+    text: "A close-knit group wins power together. Life is plain, and the leader is still one of them. Loyalty does the work that money and rules will have to do later.",
+    asabiyya: 96, luxury: 6,
+    sky: ["#3d4170", "#a87a93", "#f3c3a0"], ground: "#3a2c40", mist: "#e0b0a6"
+  },
+  {
+    name: "Absolute Rule", gearLabel: ["Absolute", "Rule"], time: "Morning",
+    image: "assets/stage-2.svg",
+    alt: "A walled city going up, with a crane and scaffolding around a new temple",
+    quote: "TODO", source: "",
+    text: "The ruler stops sharing power. Old companions are kept at a distance, and paid helpers take their place. The state looks stronger than ever, but the bond that built it starts to loosen.",
+    asabiyya: 74, luxury: 28,
+    sky: ["#24587f", "#6aa2c2", "#e3ecdf"], ground: "#1f3b42", mist: "#cfe0da"
+  },
+  {
+    name: "Leisure & Tranquility", gearLabel: ["Leisure", "& Tranquility"], time: "Noon",
+    image: "assets/stage-3.svg",
+    alt: "A grand city at noon, with a great dome, temples, an arena and an aqueduct",
+    quote: "TODO", source: "",
+    text: "The hard work seems finished. Money flows in, great buildings go up, and people enjoy the peace. It feels as if it could last forever.",
+    asabiyya: 52, luxury: 58,
+    sky: ["#185a98", "#529fd4", "#cfe6ea"], ground: "#2b3d2a", mist: "#d3e4cf"
+  },
+  {
+    name: "Contentment & Imitation", gearLabel: ["Contentment", "& Imitation"], time: "Sunset",
+    image: "assets/stage-4.svg",
+    alt: "The same city at sunset, quieter, with a gap in the aqueduct and a few lit windows",
+    quote: "TODO", source: "",
+    text: "The ruler is content with what earlier rulers left behind. Old ways are copied, and nothing new is tried. The surface is calm, with little strength underneath.",
+    asabiyya: 30, luxury: 78,
+    sky: ["#4b3566", "#c0566a", "#f0a057"], ground: "#4a2423", mist: "#dd8a66"
+  },
+  {
+    name: "Extravagance & Waste", gearLabel: ["Extravagance", "& Waste"], time: "Night",
+    image: "assets/stage-5.svg",
+    alt: "Moonlit ruins, with the small tents and fires of a new camp on the horizon",
+    quote: "TODO", source: "",
+    text: "What earlier generations saved is spent on pleasure and favorites. Few people would still stand up for the state. Out on the horizon, a new close-knit group is setting up camp.",
+    asabiyya: 8, luxury: 97,
+    sky: ["#0b1030", "#1d2650", "#3d4a78"], ground: "#14182c", mist: "#4a5684"
+  }
+];
+
+/* ============================ Logic below ============================ */
+const N = STAGES.length, STEP = 360 / N;
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const mod = (v, n) => ((v % n) + n) % n;
+const stageAt = v => mod(Math.round(v), N);
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const grounds = STAGES.map(s => rgb(s.ground));
+
+/* ---- Build: sky, stars, scenes, gear, text ---- */
+const skies = STAGES.map(s => {
+  const layer = el("i");
+  layer.style.background = `linear-gradient(${s.sky[0]} 25%, ${s.sky[1]} 52%, ${s.sky[2]} 70%)`;
+  return $("sky").appendChild(layer);
+});
+
+{ // Fixed seed, so the stars are the same on every visit
+  let seed = 7, out = "";
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 110; i++) out += `<circle cx="${(rnd() * 100).toFixed(1)}%" cy="${(rnd() ** 1.3 * 62).toFixed(1)}%" r="${(.5 + rnd() ** 3 * 1.5).toFixed(1)}" fill="#fff" opacity="${(.35 + rnd() * .6).toFixed(2)}"/>`;
+  $("stars").innerHTML = out;
+}
+
+// Two copies of the end scenes on each side, so 5 to 1 never shows an edge
+const EXTRA = 2, images = [];
+for (let i = -EXTRA; i < N + EXTRA; i++) {
+  const img = el("img", "scene");
+  img.alt = ""; img.draggable = false; img.decoding = "async"; img.width = 2400; img.height = 1000;
+  img.style.left = i * 100 + "%";
+  $("strip").append(img);
+  images.push({ img, stage: mod(i, N) });
+}
+for (let i = -EXTRA; i < N + EXTRA - 1; i++) {
+  const m = el("div", "mist"), a = STAGES[mod(i, N)].mist;
+  m.style.left = (i + 1) * 100 + "%";
+  m.style.background = `radial-gradient(50% 50% at 50% 50%, ${a}b0, ${a}66 38%, ${a}1c 72%, ${a}00)`;
+  $("strip").append(m);
+}
+function loadStage(n, priority) {
+  for (const it of images) {
+    if (it.stage !== n || it.img.src) continue;
+    const { img } = it, src = STAGES[n].image;
+    img.fetchPriority = priority;
+    img.onload = () => img.classList.add("ready");
+    img.onerror = () => { if (img.srcset) img.removeAttribute("srcset"); }; // missing sizes: use the main file
+    if (/\.webp$/.test(src)) {
+      const base = src.slice(0, -5);
+      img.sizes = "(orientation: portrait) 135vw, max(124vw, 200vh)";
+      img.srcset = `${base}-800.webp 800w, ${base}-1600.webp 1600w, ${src} 3000w`;
+    }
+    img.src = src;
+  }
+}
+let allLoaded = false;
+const loadRest = () => { if (!allLoaded) { allLoaded = true; [1, 4, 2, 3].forEach(n => loadStage(n, "low")); } };
+loadStage(0, "high");
+addEventListener("load", () => setTimeout(loadRest, 50));
+
+const polar = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`; };
+const annulus = (r1, r2) => `M0 ${-r1}A${r1} ${r1} 0 1 1 -.01 ${-r1}ZM0 ${-r2}A${r2} ${r2} 0 1 0 .01 ${-r2}Z`;
+let glow = [];
+{ // Gear: 8 teeth per stage
+  const teeth = N * 8, t = 360 / teeth, half = STEP / 2;
+  let rim = "";
+  for (let i = 0; i < teeth; i++) {
+    const a = i * t;
+    rim += `${i ? "L" : "M"}${polar(270, a - t * .5)}L${polar(270, a - t * .3)}L${polar(291, a - t * .17)}L${polar(291, a + t * .17)}L${polar(270, a + t * .3)}`;
+  }
+  const hole = `M0 -186A186 186 0 1 0 .01 -186Z`;
+  const sector = `M${polar(263, -half)}A263 263 0 0 1 ${polar(263, half)}L${polar(194, half)}A194 194 0 0 0 ${polar(194, -half)}Z`;
+  const tints = ["#86b9a8", "#7db1a3", "#8fbfaa", "#79ada1", "#89b9a3"];
+  const each = fn => STAGES.map((s, i) => `<g transform="rotate(${i * STEP})">${fn(s, i)}</g>`).join("");
+  $("turn").innerHTML = `<svg viewBox="-300 -300 600 600" aria-hidden="true"><defs>
+    <path id="arcA" d="M${polar(233, -half)}A233 233 0 0 1 ${polar(233, half)}"/>
+    <path id="arcB" d="M${polar(202, -half)}A202 202 0 0 1 ${polar(202, half)}"/></defs>
+    <path d="${rim}Z${hole}" fill="#2f5c54" fill-rule="evenodd"/>
+    ${each((s, i) => `<path d="${sector}" fill="${tints[i % 5]}"/><path class="glow" d="${sector}" fill="#e2b65a" opacity="0"/>`)}
+    ${each(() => `<path d="M${polar(186, -half)}L${polar(270, -half)}" stroke="#2f5c54" stroke-width="5"/><circle cx="${polar(228, -half).replace(" ", '" cy="')}" r="8" fill="#e2b65a" stroke="#2f5c54" stroke-width="3"/>`)}
+    <g class="labels">${each(s => `<text class="label" text-anchor="middle"><textPath href="#arcA" startOffset="50%"></textPath></text><text class="label" text-anchor="middle"><textPath href="#arcB" startOffset="50%"></textPath></text>`)}</g>
+    <g class="numerals">${each((s, i) => `<text class="numeral" text-anchor="middle" y="-201">${["I", "II", "III", "IV", "V"][i] || i + 1}</text>`)}</g></svg>`;
+  $("turn").querySelectorAll("textPath").forEach((tp, i) => tp.textContent = STAGES[i >> 1].gearLabel[i % 2]);
+  glow = [...$("turn").querySelectorAll(".glow")];
+  // Light and pointer stay still while the gear turns beneath them
+  $("fixed").innerHTML = `<defs><linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#06201c" stop-opacity=".34"/></linearGradient></defs>
+    <path d="${annulus(268, 186)}" fill="url(#lit)" fill-rule="evenodd"/>
+    <path d="M-21 -299H21L4 -262Q0 -256 -4 -262Z" fill="#f3f1ea" stroke="#10231f" stroke-width="4" stroke-linejoin="round"/>`;
+}
+
+const panels = STAGES.map((s, i) => {
+  const p = el("article", "panel"), time = el("div", "time", "");
+  const dot = el("i"); dot.style.background = `linear-gradient(${s.sky})`;
+  time.append(dot, s.time);
+  p.append(el("h2", "", s.name), time, el("p", "", s.text));
+  const todo = !s.quote || s.quote === "TODO";
+  const q = el("blockquote", todo ? "empty" : "", todo ? "Quote to be added" : s.quote);
+  if (!todo && s.source) q.append(el("cite", "", s.source));
+  p.append(q);
+  return $("panels").appendChild(p);
+});
+
+/* ---- State. pos is the stage as a continuous number; 72 degrees of gear = 1. ---- */
+let pos = calm.matches ? 0 : -.45, vel = 0, target = 0, moving = !calm.matches, drag = null, shown = -1, first = true;
+let G = {}, queued = false, last = 0;
+// Sun and moon paths: [pos, progress along the arc from rising (0) to setting (1)]
+const SUN = [[-.45, -.06], [0, .13], [1, .24], [2, .5], [3, .86], [3.5, 1.06]];
+const MOON = [[3.4, -.06], [4, .53], [4.65, 1.06]];
+const along = (table, u) => {
+  for (let i = 1; i < table.length; i++) { const [a, x] = table[i - 1], [b, y] = table[i]; if (u >= a && u <= b) return lerp(x, y, (u - a) / (b - a)); }
+  return null;
+};
+
+function layout() {
+  const W = document.documentElement.clientWidth, V = innerHeight, stacked = W < V * 1.05;
+  document.documentElement.classList.toggle("stacked", stacked);
+  const btn = stacked ? 48 : clamp(Math.min(W, V * 1.6) * .034, 44, 100);
+  let g;
+  if (stacked) {
+    const sceneH = Math.round(V * .44), D = Math.round(Math.min(W * .9, V * .42)), H = sceneH + D + 26;
+    const arc = Math.round(D * .235), hs = Math.round(clamp(V * .13, 76, 200));
+    g = { sceneH, D, H, bar: hs + arc, arc, gy0: sceneH + D / 2 + 8, gy1: H - arc + D / 2 + 4, gs: 1,
+          nx0: D * .13, ny0: 0, nx1: W / 2 - 34, ny1: H - 32 };
+  } else {
+    const H = Math.round(V * .88), D = Math.round(Math.min(H * .78, W * .46, 1400)), bar = Math.round(clamp(V * .22, 104, 400));
+    g = { sceneH: H, D, H, bar, arc: 0, gy0: H * .52, gy1: H - bar / 2 + 2, gs: bar * .88 / D, nx0: D / 2 + btn * .92, ny0: 0, nx1: bar * .44 + btn * .8, ny1: H - bar / 2 };
+  }
+  g.W = W; g.hs = g.bar - g.arc; g.k = Math.max(.36, g.hs / g.sceneH); g.stacked = stacked;
+  G = g;
+  const hero = $("hero").style, root = document.documentElement.style;
+  hero.height = g.H + "px"; hero.top = g.bar - g.H + "px";
+  for (const id of ["sky", "stars", "scenes", "fade"]) $(id).style.height = g.sceneH + "px";
+  root.setProperty("--d", g.D + "px");
+  root.setProperty("--btn", btn + "px");
+  root.setProperty("--bar", g.bar + "px");
+  root.setProperty("--orb", clamp(g.sceneH * .1, 34, 150) + "px");
+  root.setProperty("--side", (W - g.D) / 2 - 12 + "px");
+  queue();
+}
+
+function render() {
+  const g = G, p = clamp(scrollY / (g.H - g.bar), 0, 1), u = mod(pos + .5, N) - .5; // u runs from -0.5 to 4.5
+  const top = p * (g.H - g.bar), bottom = lerp(g.sceneH, g.H - g.arc, p), view = bottom - top, kk = lerp(1, g.k, p);
+  const move = (id, x, y, s = "") => $(id).style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)${s}`;
+
+  // Panorama: one stage of rotation is exactly one scene width
+  move("strip", -u * g.W, 0);
+  move("scenes", 0, bottom - g.sceneH + p * g.sceneH * g.k * .1, ` scale(${kk})`);
+  move("sky", 0, bottom - g.sceneH, ` scaleY(${view / g.sceneH + .002})`);
+  move("fade", 0, bottom - g.sceneH, ` scaleY(${view / g.sceneH})`);
+  move("soil", 0, bottom - 1);
+  move("stars", 0, top);
+
+  // Sky: cross-fade the two nearest hours
+  const a = mod(Math.floor(u), N), b = (a + 1) % N, t = u - Math.floor(u), lo = Math.min(a, b), weight = i => i === a ? 1 - t : i === b ? t : 0;
+  skies.forEach((s, i) => { const o = i === lo ? 1 : weight(i); s.style.opacity = o; s.style.visibility = o ? "visible" : "hidden"; });
+  $("stars").style.opacity = Math.max(0, weight(N - 1) * 1.5 - .5);
+  const c = grounds[a].map((v, i) => Math.round(lerp(v, grounds[b][i], t)));
+  const ground = `rgb(${c})`;
+  if (document.body.style.backgroundColor !== ground) document.body.style.backgroundColor = ground;
+
+  for (const [id, table] of [["sun", SUN], ["moon", MOON]]) {
+    const h = along(table, u > 4.5 ? u - N : u) ?? along(table, u + N), o = $(id);
+    o.style.visibility = h === null ? "hidden" : "visible";
+    if (h !== null) move(id, g.W * (.5 - .43 * Math.cos(Math.PI * h)), top + view * (lerp(.64, .8, p) - Math.sin(Math.PI * h) * lerp(g.stacked ? .19 : .32, .5, p)), ` scale(${lerp(1, .6, p)})`);
+  }
+
+  // Gear
+  const gy = lerp(g.gy0, g.gy1, p), gs = lerp(1, g.gs, p);
+  move("gear", (g.W - g.D) / 2, gy - g.D / 2, ` scale(${gs})`);
+  $("turn").style.transform = `rotate(${(-u * STEP).toFixed(3)}deg)`;
+  $("gear").classList.toggle("mini", g.D * gs < 250);
+  glow.forEach((e, i) => { const d = Math.abs(mod(i - u + N / 2, N) - N / 2); e.setAttribute("opacity", clamp(1.15 - d * 1.5, 0, 1).toFixed(3)); });
+  const ny = lerp(g.gy0, g.ny1, p), nx = lerp(g.nx0, g.nx1, p);
+  move("prev", g.W / 2 - nx, ny); move("next", g.W / 2 + nx, ny);
+  $("intro").style.opacity = clamp(1 - p * 2.5, 0, 1);
+
+  for (const id of ["asabiyya", "luxury"]) $(id).firstElementChild.style.transform = `scaleX(${lerp(STAGES[a][id], STAGES[b][id], t) / 100})`;
+  show(stageAt(pos));
+}
+
+function show(n) {
+  if (n === shown) return;
+  const dir = shown < 0 ? 0 : mod(n - shown, N) <= N / 2 ? 1 : -1, s = STAGES[n];
+  panels.forEach((p, i) => {
+    if (i === n) { p.style.setProperty("--from", dir * 28 + "px"); p.getBoundingClientRect(); }
+    else if (i === shown) p.style.setProperty("--from", dir * -28 + "px");
+    p.classList.toggle("on", i === n);
+  });
+  shown = n;
+  $("ring").setAttribute("aria-valuenow", n + 1);
+  $("ring").setAttribute("aria-valuetext", `Stage ${n + 1} of ${N}: ${s.name}, ${s.time.toLowerCase()}`);
+  $("scenes").setAttribute("aria-label", s.alt);
+  for (const id of ["asabiyya", "luxury"]) $(id).setAttribute("aria-valuenow", s[id]);
+}
+
+/* ---- One loop: spring towards the target, then rest ---- */
+function queue() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+function frame(now) {
+  queued = false;
+  if (moving && !drag) {
+    const dt = last ? Math.min((now - last) / 1000, .05) : 1 / 60, w = first ? 3.2 : 7.5; // critically damped
+    const x = pos - target, e = Math.exp(-w * dt), k = vel + w * x;
+    pos = target + (x + k * dt) * e; vel = (vel - w * k * dt) * e;
+    if (calm.matches || (Math.abs(pos - target) < .0004 && Math.abs(vel) < .004)) settle();
+  }
+  last = now;
+  render();
+  if (moving && !drag) queue(); else last = 0;
+}
+function settle() {
+  pos = target = mod(target, N); vel = 0; moving = false;
+  if (!first) $("live").textContent = `${STAGES[target].name}, ${STAGES[target].time.toLowerCase()}. ${STAGES[target].text}`;
+  first = false;
+}
+function go(to) { if (drag) return; loadRest(); first = false; target = to; moving = true; queue(); }
+const step = d => go((moving ? target : Math.round(pos)) + d);
+
+/* ---- Input ---- */
+const gear = $("gear");
+const locate = e => {
+  const r = gear.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+  return { deg: Math.atan2(y, x) * 180 / Math.PI, r: Math.hypot(x, y) / (r.width / 2) };
+};
+gear.addEventListener("pointerdown", e => {
+  if (e.button || drag || (e.target.id === "hub" && e.pointerType === "touch")) return; // touching the hub scrolls the page
+  const at = locate(e);
+  if (at.r > 1.02) return;
+  loadRest(); first = false;
+  drag = { id: e.pointerId, deg: at.deg, x: e.clientX, y: e.clientY, moved: false, t: e.timeStamp };
+  vel = 0; gear.setPointerCapture(e.pointerId); gear.classList.add("dragging");
+});
+gear.addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 5) return;
+  const at = locate(e);
+  if (at.r > .08) { // angles are meaningless at the very centre
+    const d = (mod(at.deg - drag.deg + 180, 360) - 180) / STEP, dt = Math.max(e.timeStamp - drag.t, 1) / 1000;
+    pos -= d; vel = lerp(vel, -d / dt, .4);
+    drag.t = e.timeStamp;
+  }
+  drag.deg = at.deg; drag.moved = true;
+  queue();
+});
+function release(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag, at = locate(e);
+  drag = null; gear.classList.remove("dragging");
+  let to = Math.round(pos);
+  if (!d.moved && e.type === "pointerup" && at.r > .6) to = Math.round(pos + (mod(at.deg + 90 + 180, 360) - 180) / STEP); // a click on a sector
+  vel = d.moved && e.timeStamp - d.t < 80 ? clamp(vel, -3, 3) : 0;
+  go(to);
+}
+for (const type of ["pointerup", "pointercancel"]) gear.addEventListener(type, release);
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const onGear = document.activeElement === $("ring"), k = e.key;
+  if (k === "ArrowRight" || (onGear && k === "ArrowUp")) step(1);
+  else if (k === "ArrowLeft" || (onGear && k === "ArrowDown")) step(-1);
+  else if (onGear && k === "Home") go(0);
+  else if (onGear && k === "End") go(N - 1);
+  else return;
+  e.preventDefault();
+});
+addEventListener("scroll", queue, { passive: true });
+let seenW = 0, seenH = 0;
+addEventListener("resize", () => { // mobile toolbars change the height slightly while scrolling: ignore that
+  if (innerWidth === seenW && Math.abs(innerHeight - seenH) < 120 && matchMedia("(pointer: coarse)").matches) return;
+  seenW = innerWidth; seenH = innerHeight; layout();
+});
+seenW = innerWidth; seenH = innerHeight;
+layout(); render();
+</script>
+</body>
+</html>
