@@ -4,6 +4,8 @@ Oil-painted scenes of Ibn Khaldun's five stages of the state. Turn the gear and 
 
 It is one `index.html` plus `assets/`. There is no build step.
 
+The page defaults to Arabic (RTL). The button in the top corner switches between Arabic and English, and the choice is remembered in the browser (`localStorage`). Translations live in the `STR` dictionary and the `ar:` field of each entry in `STAGES` in `index.html`.
+
 Live at https://zgxed.github.io/five-stages/
 
 ## Deploy to GitHub Pages

@@ -1,30 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The wheel of the state: Ibn Khaldun's five stages</title>
-<meta name="description" content="Turn the gear and watch a state rise, settle and fade. Oil-painted scenes of Ibn Khaldun's five stages of the state.">
+<title>عجلة الدولة: مراحل ابن خلدون الخمس</title>
+<meta name="description" content="أدر الترس وشاهد دولةً تنهض وتستقر ثم تزول. مشاهد مرسومة بألوان الزيت لمراحل الدولة الخمس عند ابن خلدون.">
+<script>try{var l=localStorage.getItem("five-stages-lang");if(l==="en"||l==="ar"){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";}}catch(e){}</script>
 <meta name="theme-color" content="#241b13">
 
 <!-- Link previews need absolute URLs: update these 3 if the site moves -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="The wheel of the state">
-<meta property="og:description" content="Turn the gear and watch a state rise, settle and fade. Ibn Khaldun's five stages as an interactive panorama.">
+<meta property="og:title" content="عجلة الدولة">
+<meta property="og:description" content="أدر الترس وشاهد دولةً تنهض وتستقر ثم تزول. مراحل ابن خلدون الخمس في مشهد بانورامي تفاعلي.">
 <meta property="og:url" content="https://zgxed.github.io/five-stages/">
 <meta property="og:image" content="https://zgxed.github.io/five-stages/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A bronze gear over an oil painting of a classical river city at noon">
+<meta property="og:image:alt" content="ترس برونزي فوق لوحة زيتية لمدينة نهرية كلاسيكية عند الظهر">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The wheel of the state">
-<meta name="twitter:description" content="Turn the gear and watch a state rise, settle and fade.">
+<meta name="twitter:description" content="أدر الترس وشاهد دولةً تنهض وتستقر ثم تزول.">
 <meta name="twitter:image" content="https://zgxed.github.io/five-stages/assets/og.jpg">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 @font-face{font-family:"EB Garamond";font-weight:400 700;src:url(assets/fonts/eb-garamond.woff2) format("woff2");font-display:swap}
@@ -91,7 +95,7 @@ h1{font:500 clamp(2rem,3.5vw,5rem)/1.02 var(--display);letter-spacing:-.015em;te
 .step{width:var(--btn);height:var(--btn);margin:calc(var(--btn)/-2) 0 0 calc(var(--btn)/-2);padding:0;border:2px solid var(--bronze);border-radius:50%;background:#20150c;color:var(--gold);cursor:pointer;will-change:transform;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .step svg{display:block;width:46%;height:46%;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.step:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}}
-.hero > .more{left:auto;top:auto;right:calc(var(--fx,0px) + var(--gutter)*.7);bottom:calc(var(--fy,0px) + 1.1rem);display:flex;align-items:center;gap:.45em;padding:.55em .2em;border:0;background:none;color:var(--text);font:600 1.05rem/1.2 var(--body);text-shadow:0 0 .5em #140c05,0 0 .2em #140c05;cursor:pointer}
+.hero > .more{left:auto;top:auto;inset-inline-end:calc(var(--fx,0px) + var(--gutter)*.7);bottom:calc(var(--fy,0px) + 1.1rem);display:flex;align-items:center;gap:.45em;padding:.55em .2em;border:0;background:none;color:var(--text);font:600 1.05rem/1.2 var(--body);text-shadow:0 0 .5em #140c05,0 0 .2em #140c05;cursor:pointer}
 .more svg{width:1.1em;height:1.1em;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 @media (hover:hover){.more:hover{color:var(--gold)}}
 
@@ -119,16 +123,26 @@ footer{display:grid;gap:.15rem 2rem;width:100%;max-width:100rem;margin:auto;padd
 @media (min-width:760px){main{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.meters{padding-top:.8rem}
   footer{grid-template-columns:1fr auto}footer .art{grid-row:2}}
 /* Stacked: portrait screens, with title, painting and gear one below the other */
-.stacked .intro{width:100%;padding:1rem var(--gutter) .9rem}
+.stacked .intro{width:100%;padding:3.4rem var(--gutter) .9rem}
 .stacked h1{font-size:clamp(2.1rem,6vw,3.8rem)}
 .stacked .intro p{margin-top:.3em;max-width:24em;font-size:1rem;line-height:1.3}
 .stacked .scrim,.stacked .more{display:none}
 @media (max-height:520px) and (orientation:landscape){.intro p,.hero > .more{display:none}}
 
+html[lang="ar"]{--display:"Amiri","Noto Naskh Arabic","EB Garamond",serif;--body:"Noto Sans Arabic","Ysabeau Office","Segoe UI",Tahoma,sans-serif}
+html[lang="ar"] h1,html[lang="ar"] h2{letter-spacing:0;line-height:1.3}
+html[lang="ar"] blockquote{letter-spacing:0;font-style:normal}
+html[lang="ar"] .label{letter-spacing:0}
+html[dir="rtl"] .fill{transform-origin:100% 50%}
+html[dir="rtl"] .step svg{transform:scaleX(-1)}
+html[dir="rtl"] .scrim{background:radial-gradient(72% 78% at 100% 0,rgba(24,15,8,.86),rgba(24,15,8,.8) 47%,rgba(24,15,8,.4) 73%,rgba(24,15,8,0)),linear-gradient(rgba(24,15,8,0) 72%,rgba(24,15,8,.5))}
+.langbtn{position:fixed;top:calc(.75rem + env(safe-area-inset-top));inset-inline-end:max(1rem,env(safe-area-inset-right));z-index:20;padding:.5em 1.1em;border:1.5px solid var(--bronze);border-radius:999px;background:rgba(28,17,8,.78);color:var(--gold);font:600 1rem/1.2 var(--body);cursor:pointer;backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media (hover:hover){.langbtn:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){*,.panel,.panel.on{transition:none}.stack{animation:none}}
 </style>
 </head>
 <body>
+<button class="langbtn" id="langToggle" type="button" aria-label="Switch to English — التبديل إلى الإنجليزية">English</button>
 
 <header class="hero" id="hero">
   <div class="tones" id="tones"></div>
@@ -136,36 +150,36 @@ footer{display:grid;gap:.15rem 2rem;width:100%;max-width:100rem;margin:auto;padd
   <div class="soil" id="soil"></div>
 
   <div class="intro" id="intro">
-    <h1>The wheel of the state</h1>
-    <p>Turn the gear and watch a state rise, settle and fade. Keep turning and it begins again.</p>
+    <h1 id="pageTitle">عجلة الدولة</h1>
+    <p id="pageIntro">أدر الترس وشاهد دولةً تنهض وتستقر ثم تزول. واستمرّ في الإدارة فتبدأ من جديد.</p>
   </div>
 
   <div class="gear" id="gear">
     <svg id="shadow" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
     <div class="turn" id="turn"></div>
     <svg id="fixed" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
-    <div class="ring" id="ring" tabindex="0" role="slider" aria-label="Stage of the state" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"></div>
+    <div class="ring" id="ring" tabindex="0" role="slider" aria-label="مرحلة الدولة" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"></div>
     <div class="hub" id="hub"></div>
   </div>
-  <button class="step" id="prev" type="button" aria-label="Previous stage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <button class="step" id="next" type="button" aria-label="Next stage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  <button class="more" id="more" type="button">Read about this stage <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+  <button class="step" id="prev" type="button" aria-label="المرحلة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="step" id="next" type="button" aria-label="المرحلة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="more" id="more" type="button"><span id="moreText">اقرأ عن هذه المرحلة</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
   <div class="sill" id="sill"></div>
 </header>
 
 <div class="after">
   <main>
-    <div class="panels" id="panels"><noscript>This page needs JavaScript to turn the gear.</noscript></div>
-    <section class="meters" aria-label="How the state is doing">
-      <div class="meter"><b>Asabiyya (group solidarity)</b><span>How strongly people hold together</span>
-        <div class="track" id="asabiyya" role="meter" aria-label="Asabiyya (group solidarity)" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div></div></div>
-      <div class="meter lux"><b>Luxury</b><span>How much comfort they have come to expect</span>
-        <div class="track" id="luxury" role="meter" aria-label="Luxury" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div></div></div>
+    <div class="panels" id="panels"><noscript>هذه الصفحة تحتاج إلى جافا سكريبت لإدارة الترس.</noscript></div>
+    <section class="meters" id="meters" aria-label="كيف حال الدولة">
+      <div class="meter"><b id="asabiyyaName">العصبية (التضامن الجماعي)</b><span id="asabiyyaDesc">مدى تماسك الناس معًا</span>
+        <div class="track" id="asabiyya" role="meter" aria-label="العصبية (التضامن الجماعي)" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div></div></div>
+      <div class="meter lux"><b id="luxuryName">الترف</b><span id="luxuryDesc">مدى ما اعتاد الناس توقّعه من الراحة</span>
+        <div class="track" id="luxury" role="meter" aria-label="الترف" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div></div></div>
     </section>
   </main>
   <footer>
-    <span>Inspired by Ibn Khaldun's Muqaddimah (1377)</span><span>Made by zgxed</span>
-    <span class="art">Artwork generated in the style of Thomas Cole's The Course of Empire (1833–36).</span>
+    <span id="footer1">مستوحى من مقدمة ابن خلدون (1377)</span><span id="footer2">من صنع zgxed</span>
+    <span class="art" id="footer3">العمل الفني مُولّد بأسلوب «مسار الإمبراطورية» لتوماس كول (1833–36).</span>
   </footer>
 </div>
 <div class="sr" id="live" aria-live="polite"></div>
@@ -194,6 +208,7 @@ const STAGES = [
     alt: "An oil painting of a wide river valley at dawn: a few tents, a campfire and a half-built wooden fort on the far bank",
     quote: "TODO", source: "",
     text: "A close-knit group wins power together. Life is plain, and the leader is still one of them. Loyalty does the work that money and rules will have to do later.",
+    ar: { name: "النصر والتأسيس", gearLabel: ["النصر", "والتأسيس"], time: "الفجر", alt: "لوحة زيتية لوادٍ واسع عند الفجر: خيام قليلة ونار مخيم وحصن خشبي نصف مبني على الضفة البعيدة", text: "تتكاتف جماعةٌ متماسكة وتنال السلطة معًا. الحياة بسيطة، والزعيم ما يزال واحدًا منهم. والولاء يقوم بما سيقوم به المال والقوانين لاحقًا." },
     asabiyya: 96, luxury: 6,
     ground: "#2a1f15", swatch: ["#d5bf97", "#dbb684", "#ac9374"], tone: "#4d3f2d", sketchSky: ["#3d4170", "#a87a93", "#f3c3a0"]
   },
@@ -203,6 +218,7 @@ const STAGES = [
     alt: "The same valley in the morning: a walled town has risen on the far bank, with a great temple still in scaffolding",
     quote: "TODO", source: "",
     text: "The ruler stops sharing power. Old companions are kept at a distance, and paid helpers take their place. The state looks stronger than ever, but the bond that built it starts to loosen.",
+    ar: { name: "الحكم المطلق", gearLabel: ["الحكم", "المطلق"], time: "الصباح", alt: "الوادي نفسه في الصباح: مدينة بسور قد ارتفعت على الضفة البعيدة، ومعبد عظيم ما يزال تحت السقالات", text: "يتوقف الحاكم عن مشاركة السلطة. يُبعَد الرفاق القدامى، ويأخذ مكانهم مساعدون مأجورون. وتبدو الدولة أقوى من أي وقت مضى، لكن الرابطة التي بنتها تبدأ في التفكك." },
     asabiyya: 74, luxury: 28,
     ground: "#28211a", swatch: ["#a9bac6", "#d6caaf", "#a9a18f"], tone: "#494237", sketchSky: ["#24587f", "#6aa2c2", "#e3ecdf"]
   },
@@ -212,6 +228,7 @@ const STAGES = [
     alt: "The same valley at noon: a splendid city of domes, fountains and bridges, with a feast on a terrace in front",
     quote: "TODO", source: "",
     text: "The hard work seems finished. Money flows in, great buildings go up, and people enjoy the peace. It feels as if it could last forever.",
+    ar: { name: "الترف والطمأنينة", gearLabel: ["الترف", "والطمأنينة"], time: "الظهر", alt: "الوادي نفسه عند الظهر: مدينة رائعة بقباب ونوافير وجسور، ووليمة على شرفة في المقدمة", text: "يبدو أن العمل الشاق قد انتهى. يتدفق المال، وتُبنى المباني العظيمة، ويستمتع الناس بالسلام. ويشعر الجميع كأن هذا الحال قد يدوم إلى الأبد." },
     asabiyya: 52, luxury: 58,
     ground: "#2e2214", swatch: ["#7fa6c9", "#dcc79b", "#af9a79"], tone: "#55462f", sketchSky: ["#185a98", "#529fd4", "#cfe6ea"]
   },
@@ -221,6 +238,7 @@ const STAGES = [
     alt: "The same city at sunset under a red sky, with guards standing by the feast on the terrace",
     quote: "TODO", source: "",
     text: "The ruler is content with what earlier rulers left behind. Old ways are copied, and nothing new is tried. The surface is calm, with little strength underneath.",
+    ar: { name: "الرضا والتقليد", gearLabel: ["الرضا", "والتقليد"], time: "الغروب", alt: "المدينة نفسها عند الغروب تحت سماء حمراء، وحراس واقفون بجانب الوليمة على الشرفة", text: "يكتفي الحاكم بما تركه الحكام السابقون. تُقلَّد الأساليب القديمة، ولا يُجرَّب شيء جديد. والسطح هادئ، لكن القوة في العمق قليلة." },
     asabiyya: 30, luxury: 78,
     ground: "#2f1a12", swatch: ["#7d4f45", "#d07f46", "#936445"], tone: "#4f3223", sketchSky: ["#4b3566", "#c0566a", "#f0a057"]
   },
@@ -230,10 +248,47 @@ const STAGES = [
     alt: "The same valley by moonlight: broken bridges, ruined temples and an empty terrace, with the small tents of a new camp on the far hills",
     quote: "TODO", source: "",
     text: "What earlier generations saved is spent on pleasure and favorites. Few people would still stand up for the state. Out on the horizon, a new close-knit group is setting up camp.",
+    ar: { name: "الإسراف والتبذير", gearLabel: ["الإسراف", "والتبذير"], time: "الليل", alt: "الوادي نفسه على ضوء القمر: جسور مكسورة ومعابد مدمرة وشرفة فارغة، مع خيام صغيرة لمعسكر جديد على التلال البعيدة", text: "يُنفَق ما ادّخرته الأجيال السابقة على الترف والمقرّبين. ولا يكاد أحد بعد ذلك يدافع عن الدولة. وعلى الأفق، جماعةٌ متماسكة جديدة تُقيم معسكرها." },
     asabiyya: 8, luxury: 97,
     ground: "#1d1b1a", swatch: ["#22394a", "#526a77", "#2c3a44"], tone: "#24282b", sketchSky: ["#0b1030", "#1d2650", "#3d4a78"]
   }
 ];
+
+/* ============ Languages: Arabic is the default, English via the toggle ============ */
+const STR = {
+  en: {
+    title: "The wheel of the state: Ibn Khaldun's five stages",
+    description: "Turn the gear and watch a state rise, settle and fade. Oil-painted scenes of Ibn Khaldun's five stages of the state.",
+    pageTitle: "The wheel of the state",
+    pageIntro: "Turn the gear and watch a state rise, settle and fade. Keep turning and it begins again.",
+    more: "Read about this stage", prev: "Previous stage", next: "Next stage", ringLabel: "Stage of the state",
+    metersLabel: "How the state is doing",
+    asabiyyaName: "Asabiyya (group solidarity)", asabiyyaDesc: "How strongly people hold together",
+    luxuryName: "Luxury", luxuryDesc: "How much comfort they have come to expect",
+    footer1: "Inspired by Ibn Khaldun's Muqaddimah (1377)", footer2: "Made by zgxed",
+    footer3: "Artwork generated in the style of Thomas Cole's The Course of Empire (1833–36).",
+    quoteTodo: "Quote to be added", langBtn: "عربي",
+    stageOf: (n, total, name, time) => `Stage ${n + 1} of ${total}: ${name}, ${time.toLowerCase()}`,
+    live: (name, time, text) => `${name}, ${time.toLowerCase()}. ${text}`
+  },
+  ar: {
+    title: "عجلة الدولة: مراحل ابن خلدون الخمس",
+    description: "أدر الترس وشاهد دولةً تنهض وتستقر ثم تزول. مشاهد مرسومة بألوان الزيت لمراحل الدولة الخمس عند ابن خلدون.",
+    pageTitle: "عجلة الدولة",
+    pageIntro: "أدر الترس وشاهد دولةً تنهض وتستقر ثم تزول. واستمرّ في الإدارة فتبدأ من جديد.",
+    more: "اقرأ عن هذه المرحلة", prev: "المرحلة السابقة", next: "المرحلة التالية", ringLabel: "مرحلة الدولة",
+    metersLabel: "كيف حال الدولة",
+    asabiyyaName: "العصبية (التضامن الجماعي)", asabiyyaDesc: "مدى تماسك الناس معًا",
+    luxuryName: "الترف", luxuryDesc: "مدى ما اعتاد الناس توقّعه من الراحة",
+    footer1: "مستوحى من مقدمة ابن خلدون (1377)", footer2: "من صنع zgxed",
+    footer3: "العمل الفني مُولّد بأسلوب «مسار الإمبراطورية» لتوماس كول (1833–36).",
+    quoteTodo: "سيُضاف اقتباس لاحقًا", langBtn: "English",
+    stageOf: (n, total, name, time) => `المرحلة ${n + 1} من ${total}: ${name}، ${time}`,
+    live: (name, time, text) => `${name}، ${time}. ${text}`
+  }
+};
+let lang = (() => { try { const v = localStorage.getItem("five-stages-lang"); if (v === "en" || v === "ar") return v; } catch (e) {} return document.documentElement.lang === "en" ? "en" : "ar"; })();
+const loc = (s, key) => (lang === "ar" && s.ar) ? s.ar[key] : s[key];
 
 /* ============================ Logic below ============================ */
 const N = STAGES.length, STEP = 360 / N;
@@ -281,7 +336,7 @@ addEventListener("load", () => setTimeout(loadRest, 200));
 
 const polar = (r, deg) => { const a = (deg - 90) * Math.PI / 180; return `${(r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`; };
 const annulus = (r1, r2) => `M0 ${-r1}A${r1} ${r1} 0 1 1 -.01 ${-r1}ZM0 ${-r2}A${r2} ${r2} 0 1 0 .01 ${-r2}Z`;
-let glow = [];
+let glow = [], gearTps = [];
 { // Gear: 8 teeth per stage
   const teeth = N * 8, t = 360 / teeth, half = STEP / 2;
   let rim = "";
@@ -310,7 +365,8 @@ let glow = [];
     ${each(() => `<path d="M${polar(186, -half)}L${polar(268, -half)}" stroke="#3a2712" stroke-width="5"/><circle cx="${polar(228, -half).replace(" ", '" cy="')}" r="8" fill="#d2a75c" stroke="#3a2712" stroke-width="3"/>`)}
     <g class="labels">${each(() => line("lip", "arcAl") + line("cut", "arcA") + line("lip", "arcBl") + line("cut", "arcB"))}</g>
     <g class="numerals">${each((s, i) => `<text class="numeral cut" text-anchor="middle" y="-204">${["I", "II", "III", "IV", "V"][i] || i + 1}</text>`)}</g>`);
-  $("turn").querySelectorAll("textPath").forEach((tp, i) => tp.textContent = STAGES[i >> 2].gearLabel[(i >> 1) % 2]);
+  gearTps = [...$("turn").querySelectorAll("textPath")];
+  gearTps.forEach((tp, i) => tp.textContent = loc(STAGES[i >> 2], "gearLabel")[(i >> 1) % 2]);
   glow = [...$("turn").querySelectorAll(".glow")];
   // Shadow, sheen and pointer stay still while the gear turns between them
   $("shadow").innerHTML = `<defs><filter id="soft" x="-.2" y="-.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="11"/></filter></defs><circle cy="9" r="234" fill="none" stroke="#0c0602" stroke-opacity=".8" stroke-width="98" filter="url(#soft)"/>`;
@@ -324,10 +380,10 @@ let glow = [];
 const panels = STAGES.map((s, i) => {
   const p = el("article", "panel"), time = el("div", "time", "");
   const dot = el("i"); dot.style.background = `linear-gradient(${s.swatch})`;
-  time.append(dot, s.time);
-  p.append(el("h2", "", s.name), time, el("p", "", s.text));
+  time.append(dot, loc(s, "time"));
+  p.append(el("h2", "", loc(s, "name")), time, el("p", "", loc(s, "text")));
   const todo = !s.quote || s.quote === "TODO";
-  const q = el("blockquote", todo ? "empty" : "", todo ? "Quote to be added" : s.quote);
+  const q = el("blockquote", todo ? "empty" : "", todo ? STR[lang].quoteTodo : s.quote);
   if (!todo && s.source) q.append(el("cite", "", s.source));
   p.append(q);
   return $("panels").appendChild(p);
@@ -393,8 +449,8 @@ function render() {
   glow.forEach((e, i) => { const d = Math.abs(mod(i - u + N / 2, N) - N / 2); e.setAttribute("opacity", clamp(1.15 - d * 1.5, 0, 1).toFixed(3)); });
   const ny = lerp(g.gy0, g.ny1, p), nx = lerp(g.nx0, g.nx1, p);
   $("more").style.opacity = clamp(1 - p * 4, 0, 1); $("more").style.visibility = p > .25 ? "hidden" : "visible";
-  move("intro", g.stacked ? 0 : g.fx + GUT * .9, g.stacked ? 0 : g.fy + GUT * .65);
-  move("prev", g.W / 2 - nx, ny); move("next", g.W / 2 + nx, ny);
+  move("intro", g.stacked ? 0 : lang === "ar" ? g.W - g.fx - $("intro").offsetWidth - GUT * .9 : g.fx + GUT * .9, g.stacked ? 0 : g.fy + GUT * .65);
+  move("prev", g.W / 2 + (lang === "ar" ? nx : -nx), ny); move("next", g.W / 2 - (lang === "ar" ? nx : -nx), ny);
   $("intro").style.opacity = clamp(1 - p * 2.5, 0, 1);
 
   for (const id of ["asabiyya", "luxury"]) $(id).firstElementChild.style.transform = `scaleX(${lerp(STAGES[a][id], STAGES[b][id], t) / 100})`;
@@ -412,8 +468,8 @@ function show(n) {
   shown = n;
   loadAround(n);
   $("ring").setAttribute("aria-valuenow", n + 1);
-  $("ring").setAttribute("aria-valuetext", `Stage ${n + 1} of ${N}: ${s.name}, ${s.time.toLowerCase()}`);
-  $("painting").setAttribute("aria-label", s.alt);
+  $("ring").setAttribute("aria-valuetext", STR[lang].stageOf(n, N, loc(s, "name"), loc(s, "time")));
+  $("painting").setAttribute("aria-label", loc(s, "alt"));
   for (const id of ["asabiyya", "luxury"]) $(id).setAttribute("aria-valuenow", s[id]);
 }
 
@@ -433,7 +489,7 @@ function frame(now) {
 }
 function settle() {
   pos = target = mod(target, N); vel = 0; moving = false;
-  if (!first) $("live").textContent = `${STAGES[target].name}, ${STAGES[target].time.toLowerCase()}. ${STAGES[target].text}`;
+  if (!first) $("live").textContent = STR[lang].live(loc(STAGES[target], "name"), loc(STAGES[target], "time"), loc(STAGES[target], "text"));
   first = false;
 }
 function go(to) { if (drag) return; first = false; target = to; moving = true; queue(); }
@@ -481,8 +537,9 @@ $("more").onclick = () => scrollTo({ top: G.H - G.bar, behavior: calm.matches ? 
 addEventListener("keydown", e => {
   if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const onGear = document.activeElement === $("ring"), k = e.key;
-  if (k === "ArrowRight" || (onGear && k === "ArrowUp")) step(1);
-  else if (k === "ArrowLeft" || (onGear && k === "ArrowDown")) step(-1);
+  const fwd = lang === "ar" ? "ArrowLeft" : "ArrowRight", back = lang === "ar" ? "ArrowRight" : "ArrowLeft";
+  if (k === fwd || (onGear && k === "ArrowUp")) step(1);
+  else if (k === back || (onGear && k === "ArrowDown")) step(-1);
   else if (onGear && k === "Home") go(0);
   else if (onGear && k === "End") go(N - 1);
   else return;
@@ -494,6 +551,41 @@ addEventListener("resize", () => { // mobile toolbars change the height slightly
   if (innerWidth === seenW && Math.abs(innerHeight - seenH) < 120 && matchMedia("(pointer: coarse)").matches) return;
   seenW = innerWidth; seenH = innerHeight; layout();
 });
+function applyLang(next, save = true) {
+  lang = next === "en" ? "en" : "ar";
+  const s = STR[lang], root = document.documentElement;
+  root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = s.title;
+  const desc = document.querySelector('meta[name="description"]'); if (desc) desc.content = s.description;
+  $("pageTitle").textContent = s.pageTitle;
+  $("pageIntro").textContent = s.pageIntro;
+  $("moreText").textContent = s.more;
+  $("prev").setAttribute("aria-label", s.prev);
+  $("next").setAttribute("aria-label", s.next);
+  $("ring").setAttribute("aria-label", s.ringLabel);
+  $("meters").setAttribute("aria-label", s.metersLabel);
+  $("asabiyyaName").textContent = s.asabiyyaName; $("asabiyyaDesc").textContent = s.asabiyyaDesc;
+  $("luxuryName").textContent = s.luxuryName; $("luxuryDesc").textContent = s.luxuryDesc;
+  $("asabiyya").setAttribute("aria-label", s.asabiyyaName);
+  $("luxury").setAttribute("aria-label", s.luxuryName);
+  $("footer1").textContent = s.footer1; $("footer2").textContent = s.footer2; $("footer3").textContent = s.footer3;
+  const toggle = $("langToggle"); toggle.textContent = s.langBtn;
+  toggle.setAttribute("aria-label", lang === "ar" ? "Switch to English — التبديل إلى الإنجليزية" : "Switch to Arabic — التبديل إلى العربية");
+  gearTps.forEach((tp, i) => tp.textContent = loc(STAGES[i >> 2], "gearLabel")[(i >> 1) % 2]);
+  panels.forEach((p, i) => {
+    p.querySelector("h2").textContent = loc(STAGES[i], "name");
+    p.querySelector(".time").childNodes[1].textContent = loc(STAGES[i], "time");
+    p.querySelector("p").textContent = loc(STAGES[i], "text");
+    const q = p.querySelector("blockquote");
+    if (q.classList.contains("empty")) q.textContent = s.quoteTodo;
+  });
+  const cur = shown;
+  if (cur >= 0) { shown = -1; show(cur); }
+  if (save) { try { localStorage.setItem("five-stages-lang", lang); } catch (e) {} }
+  layout(); queue();
+}
+$("langToggle").onclick = () => applyLang(lang === "ar" ? "en" : "ar");
+applyLang(lang, false);
 seenW = innerWidth; seenH = innerHeight;
 layout(); render();
 document.fonts.ready.then(layout); // the title height can change once its font arrives
