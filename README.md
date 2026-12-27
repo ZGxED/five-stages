@@ -6,7 +6,7 @@ It is one `index.html` plus `assets/`. There is no build step.
 
 The page defaults to Arabic (RTL). The button in the top corner switches between Arabic and English, and the choice is remembered in the browser (`localStorage`). Translations live in the `STR` dictionary and the `ar:` field of each entry in `STAGES` in `index.html`.
 
-Live at https://zgxed.github.io/five-stages/
+Live at https://supbro-f1.github.io/five-stages/
 
 ## Deploy to GitHub Pages
 
@@ -16,7 +16,7 @@ To host a copy elsewhere:
 
 1. Push these files to a GitHub repository.
 2. Open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
-3. In the `<head>` of `index.html`, replace `https://zgxed.github.io/five-stages/` (3 places) with the new address. Link previews need the full URL.
+3. In the `<head>` of `index.html`, replace `https://supbro-f1.github.io/five-stages/` (3 places) with the new address. Link previews need the full URL.
 
 To preview locally, run `python3 -m http.server` here and open http://localhost:8000.
 
